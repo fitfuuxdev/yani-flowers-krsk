@@ -82,6 +82,7 @@
   window.addEventListener('resize', rvCheck);
   window.addEventListener('load', rvCheck);
   rvCheck(); requestAnimationFrame(rvCheck); setTimeout(rvCheck, 400); setTimeout(rvCheck, 1200);
+  setInterval(rvCheck, 900);
 
   /* ---------- counters ---------- */
   $$('[data-cnt]').forEach(function (el) {
@@ -151,6 +152,7 @@
       window.addEventListener('resize', splitShow);
       window.addEventListener('load', splitShow);
       splitShow(); requestAnimationFrame(splitShow); setTimeout(splitShow, 400); setTimeout(splitShow, 1200);
+      setInterval(splitShow, 900);
     }
   }
 
