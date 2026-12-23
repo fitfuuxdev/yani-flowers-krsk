@@ -504,4 +504,39 @@
     });
     if (link) { var sp = link.querySelector('span'); if (sp) sp.textContent = qlabel; }
   });
+
+  /* ---------- калькулятор бюджета ---------- */
+  [].slice.call(document.querySelectorAll('[data-budget]')).forEach(function (root) {
+    var rng = root.querySelector('input[type="range"]');
+    var out = root.querySelector('[data-bout]');
+    var res = root.querySelector('[data-bres]');
+    var link = root.querySelector('[data-blink]');
+    if (!rng) return;
+    var wa = root.getAttribute('data-wa') || '';
+    var chat = root.getAttribute('data-chat') || '#';
+    var qlabel = root.getAttribute('data-qlabel') || 'Открыть чат';
+    var prices = [];
+    try { prices = JSON.parse(root.getAttribute('data-prices') || '[]'); } catch (e) {}
+    function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function pl(n, a, b, c) { n = Math.abs(n) % 100; var n1 = n % 10; if (n1 === 1 && n !== 11) return a; if (n1 >= 2 && n1 <= 4 && (n < 12 || n > 14)) return b; return c; }
+    function upd() {
+      var v = +rng.value;
+      if (out) out.textContent = fmt(v) + ' ₽';
+      var cnt = 0;
+      for (var i = 0; i < prices.length; i++) if (prices[i] <= v) cnt++;
+      var msg = 'Здравствуйте! Бюджет до ' + fmt(v) + ' ₽ — подскажите, пожалуйста, какие букеты подойдут.';
+      if (res) {
+        res.innerHTML = cnt
+          ? 'В прайсе <b>' + cnt + '</b> ' + pl(cnt, 'позиция', 'позиции', 'позиций') + ' до ' + fmt(v) + ' ₽ — подберём букет под эту сумму.'
+          : 'Под эту сумму подберём букет индивидуально — напишите нам, и мы предложим варианты.';
+      }
+      if (link) {
+        link.href = wa ? 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg) : chat;
+        var sp = link.querySelector('span');
+        if (sp) sp.textContent = qlabel;
+      }
+    }
+    rng.addEventListener('input', upd);
+    upd();
+  });
 })();
