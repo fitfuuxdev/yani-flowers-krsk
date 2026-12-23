@@ -787,3 +787,7 @@ input[type="range"].bud__range::-webkit-slider-thumb{width:26px;height:26px;bord
 .dc__flipback{padding:8px 12px;font-size:9.5px}
 .deck .ring__card{width:min(380px,84vw);height:min(540px,60vh)}
 @media (max-width:719px){.deck .ring__card{height:min(500px,58vh)}.hero h1{font-size:clamp(27px,8vw,40px)}}
+
+
+/* --- v4.2: фикс reveal --- */
+body[data-anim] [data-rv].in{opacity:1!important;transform:none!important;clip-path:inset(0 0 0 0)!important}
